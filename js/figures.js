@@ -109,16 +109,22 @@
   var tNames = ["Blanc-orange", "Orange", "Blanc-vert", "Bleu", "Blanc-bleu", "Vert", "Blanc-marron", "Marron"];
   var tCol = ["#f97316", "#f97316", "#22c55e", "#2563eb", "#2563eb", "#22c55e", "#92400e", "#92400e"];
   function drawT(h) {
-    var s = '<rect x="10" y="15" width="380" height="110" rx="8" fill="#f4f7fb" stroke="#cdd6e3"/>';
+    var s = '<defs><linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>';
+    for (var k = 0; k < 8; k++) s += '<clipPath id="tw' + k + '"><rect x="' + (24 + k * 45) + '" y="72" width="32" height="64" rx="6"/></clipPath>';
+    s += '</defs>';
+    s += T(200, 12, "Norme T568B \u2014 broches 1 \u00e0 8, vue de face", 11, "#475569");
+    s += '<rect x="14" y="20" width="372" height="54" rx="10" fill="#e8eef5" stroke="#9fb0c6" stroke-width="2"/><rect x="14" y="20" width="372" height="12" rx="6" fill="#fff" opacity=".7"/>';
     for (var i = 0; i < 8; i++) {
       var x = 24 + i * 45, white = i === 0 || i === 2 || i === 4 || i === 6, hi = i === h;
-      s += '<rect x="' + x + '" y="30" width="32" height="70" rx="4" fill="' + (white ? "#fff" : tCol[i]) + '" stroke="' + (hi ? "#b07d00" : S) + '" stroke-width="' + (hi ? 4 : 1.5) + '"/>';
-      if (white && !hi) s += '<rect x="' + (x + 11) + '" y="30" width="10" height="70" fill="' + tCol[i] + '"/>';
-      s += T(x + 16, 118, String(i + 1), 13, NAVY, "middle", 700);
-      if (hi) s += '<rect x="' + x + '" y="30" width="32" height="70" rx="4" fill="' + HI + '" opacity=".85"/>' + Q(x + 16, 75, 26);
+      s += '<rect x="' + (x + 8) + '" y="26" width="16" height="30" rx="2" fill="#d9a521" stroke="#8a6508" stroke-width="1.5"/>';
+      s += '<g clip-path="url(#tw' + i + ')"><rect x="' + x + '" y="72" width="32" height="64" fill="' + (white ? "#f8fafc" : tCol[i]) + '"/>';
+      if (white) for (var j = 0; j < 5; j++) s += '<polygon points="' + x + "," + (74 + j * 14) + " " + (x + 32) + "," + (62 + j * 14) + " " + (x + 32) + "," + (70 + j * 14) + " " + x + "," + (82 + j * 14) + '" fill="' + tCol[i] + '"/>';
+      s += '<rect x="' + x + '" y="72" width="32" height="64" fill="url(#cyl)"/></g>';
+      s += '<rect x="' + x + '" y="72" width="32" height="64" rx="6" fill="none" stroke="' + (hi ? "#b07d00" : "#64748b") + '" stroke-width="' + (hi ? 4 : 1) + '"/>';
+      s += T(x + 16, 176, String(i + 1), 13, NAVY, "middle", 700);
+      if (hi) s += '<rect x="' + x + '" y="72" width="32" height="64" rx="6" fill="' + HI + '" opacity=".92"/>' + Q(x + 16, 114, 26);
     }
-    s += T(200, 16, "Norme T568B — broches 1 à 8", 11, "#475569");
-    return wrap(400, 135, s);
+    return wrap(400, 184, s);
   }
 
   /* 7. Hiérarchie mémoire ------------------------------------ */
