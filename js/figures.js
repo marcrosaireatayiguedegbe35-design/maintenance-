@@ -10,6 +10,7 @@
   function T(x, y, s, size, color, anchor, weight) {
     return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 13) + '" fill="' + (color || INK) + '" text-anchor="' + (anchor || "middle") + '" font-weight="' + (weight || 600) + '">' + s + '</text>';
   }
+  function QB(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + HI + '" stroke="#b07d00" stroke-width="2"/>' + T(x, y + 5.5, "?", 16, NAVY, "middle", 800); }
   function Q(x, y, size) { return T(x, y, "?", size || 28, NAVY, "middle", 800); }
 
   /* 1. Ports ------------------------------------------------ */
@@ -39,14 +40,14 @@
     var z = [
       function (hi) { return R(90, 50, 80, 80, hi, 4) + (hi ? Q(130, 100) : ""); },
       function (hi) { var o = ""; for (var i = 0; i < 4; i++) o += R(215 + i * 20, 40, 12, 130, hi, 2); return o + (hi ? Q(250, 110) : ""); },
-      function (hi) { return R(50, 195, 240, 14, hi, 3) + (hi ? Q(170, 206, 18) : ""); },
-      function (hi) { return R(100, 142, 80, 12, hi, 3) + (hi ? T(140, 152, "?", 14, NAVY, "middle", 800) : ""); },
+      function (hi) { return R(50, 195, 240, 14, hi, 3) + (hi ? QB(304, 202) : ""); },
+      function (hi) { return R(100, 142, 80, 12, hi, 3) + (hi ? QB(192, 148) : ""); },
       function (hi) { return R(305, 215, 50, 50, hi, 4) + (hi ? Q(330, 248) : ""); },
       function (hi) { return R(376, 60, 24, 125, hi, 3) + (hi ? Q(388, 130, 20) : ""); },
       function (hi) { return '<circle cx="160" cy="262" r="20" fill="' + (hi ? HI : "#cbd5e1") + '" stroke="' + (hi ? "#b07d00" : S) + '" stroke-width="' + (hi ? 3 : 1.5) + '"/>' + (hi ? Q(160, 271, 22) : ""); },
       function (hi) { var o = ""; for (var i = 0; i < 4; i++) o += R(250 + i * 15, 280, 11, 22, hi, 2); return o; },
-      function (hi) { return R(60, 14, 74, 18, hi, 3) + (hi ? Q(97, 29, 18) : ""); },
-      function (hi) { return R(210, 270, 28, 12, hi, 2) + (hi ? T(224, 280, "?", 12, NAVY, "middle", 800) : ""); },
+      function (hi) { return R(60, 14, 74, 18, hi, 3) + (hi ? QB(148, 23) : ""); },
+      function (hi) { return R(210, 270, 28, 12, hi, 2) + (hi ? QB(224, 257) : ""); },
       function (hi) { return R(25, 240, 60, 22, hi, 3) + (hi ? Q(55, 258, 18) : ""); }
     ];
     for (var i = 0; i < z.length; i++) if (i !== h) s += z[i](false);
@@ -63,7 +64,7 @@
     for (var i = 0; i < B.length; i++) {
       var b = B[i], hi = i === h;
       s += R(b[0], b[1], b[2], b[3], hi, 8);
-      s += hi ? Q(b[0] + b[2] / 2, b[1] + b[3] / 2 + 9) : T(b[0] + b[2] / 2, b[1] + b[3] / 2 + 5, b[4], 12);
+      s += hi ? (b[3] < 40 ? Q(b[0] + b[2] / 2, b[1] + b[3] / 2 + 7, 20) : Q(b[0] + b[2] / 2, b[1] + b[3] / 2 + 9)) : (i === 1 ? T(b[0] + b[2] / 2, b[1] + b[3] / 2 - 2, "Unité de", 12) + T(b[0] + b[2] / 2, b[1] + b[3] / 2 + 13, "commande", 12) : T(b[0] + b[2] / 2, b[1] + b[3] / 2 + 5, b[4], 12));
     }
     return wrap(520, 245, s);
   }
@@ -116,7 +117,7 @@
       s += T(x + 16, 118, String(i + 1), 13, NAVY, "middle", 700);
       if (hi) s += '<rect x="' + x + '" y="30" width="32" height="70" rx="4" fill="' + HI + '" opacity=".85"/>' + Q(x + 16, 75, 26);
     }
-    s += T(200, 10, "Norme T568B — broches 1 à 8", 11, "#475569");
+    s += T(200, 16, "Norme T568B — broches 1 à 8", 11, "#475569");
     return wrap(400, 135, s);
   }
 
@@ -125,11 +126,11 @@
   function drawMem(h) {
     var s = "";
     for (var i = 0; i < 7; i++) {
-      var w = 90 + i * 45, x = 190 - w / 2 + 40, y = 10 + i * 36, hi = i === h;
+      var w = 90 + i * 45, x = 190 - w / 2 + 80, y = 10 + i * 36, hi = i === h;
       s += R(x, y, w, 30, hi, 6) + (hi ? Q(x + w / 2, y + 23, 22) : T(x + w / 2, y + 20, memNames[i], 12));
     }
-    s += T(30, 40, "plus rapide", 11, "#475569", "start") + T(30, 60, "plus cher", 11, "#475569", "start") + T(30, 240, "plus lent", 11, "#475569", "start") + T(30, 260, "plus grand", 11, "#475569", "start");
-    return wrap(440, 270, s);
+    s += T(10, 40, "plus rapide", 11, "#475569", "start") + T(10, 60, "plus cher", 11, "#475569", "start") + T(10, 240, "plus lent", 11, "#475569", "start") + T(10, 260, "plus grand", 11, "#475569", "start");
+    return wrap(480, 270, s);
   }
 
   /* 8. Démarrage --------------------------------------------- */
