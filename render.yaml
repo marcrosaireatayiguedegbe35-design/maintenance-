@@ -11,9 +11,3 @@ services:
         sync: false
       - key: MONGODB_DB
         value: qcm_maintenance
-      - key: ELEVENLABS_API_KEY
-        sync: false
-      - key: ELEVENLABS_VOICE
-        value: YwEKgPNrswweXodAZi29
-      - key: ELEVENLABS_MODEL
-        value: eleven_v3

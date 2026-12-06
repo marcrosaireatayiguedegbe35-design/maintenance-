@@ -2,14 +2,13 @@
 (function () {
   var $app = document.getElementById("app");
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-  var S = { player: null, online: true, unlockAll: false, lbBy: "xp", seen: {}, Q: null, timer: null, audio: null };
+  var S = { player: null, online: true, unlockAll: false, lbBy: "xp", seen: {}, Q: null, timer: null };
   var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
   var CH = QCM.chapters, PASS = 0.7, RUN = 10;
   var HERO = { 1: "bracelet", 2: "cpu", 3: "portable-ouvert", 4: "carte-mere", 5: "cmos", 6: "multimetre", 7: "nvme", 8: "nas", 9: "cle-usb", 10: "switch", 11: "routeur", 12: "tournevis" };
   var P = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + "</svg>"; };
   var IC = {
     back: P('<path d="M15 5l-7 7 7 7"/>'), chev: P('<path d="M9 5l7 7-7 7"/>'), close: P('<path d="M6 6l12 12M18 6L6 18"/>'), check: P('<path d="M5 12l5 5 9-10"/>'),
-    spk: P('<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>'),
     pencil: P('<path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/>'), image: P('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'),
     clip: P('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'), chart: P('<path d="M4 4v16h16"/><path d="M8 15l3-4 3 3 5-7"/>'),
     cap: P('<path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/>'), trophy: P('<path d="M8 4h8v5a4 4 0 01-8 0V4z"/><path d="M8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8"/>'),
@@ -77,7 +76,7 @@
   /* ---------- accueil (écran « Code ») ---------- */
   function tile(id, cls, img, ico, title, sub) { return '<button class="tile ' + cls + '" id="' + id + '" style="background-image:url(img/' + img + '.jpg)"><span class="ct"><span class="ic">' + IC[ico] + "</span><b>" + title + "</b><small>" + sub + '</small></span><span class="ar">' + IC.chev + "</span></button>"; }
   function renderHome() {
-    stopAudio(); var d = doneCount(), p = S.player;
+    var d = doneCount(), p = S.player;
     view(top("Maintenance informatique", "", null, { left: '<button class="round" id="sw" aria-label="Changer de joueur">' + esc(p.name.charAt(0).toUpperCase()) + "</button>", html: '<button class="round" id="rs" aria-label="Mes résultats">' + IC.trophy + "</button>" }) +
       '<div class="body"><div class="banner" style="background-image:url(img/carte-mere.jpg)"><div class="in"><h2>Maintenance informatique</h2><div class="mini"><i style="width:' + Math.round(d / CH.length * 100) + '%"></i></div><small>' + d + " sur " + CH.length + ' chapitres validés</small><button class="startbtn" id="st">Commencer ' + IC.chev + "</button></div></div>" +
       '<div class="grid">' + tile("t1", "pink", "ram", "pencil", "Révision par chapitres", "Révise chapitre par chapitre avec des questions ciblées.") + tile("t2", "cyan", "gpu", "image", "Photos et schémas", "Reconnais tous les composants sur de vraies photos.") +
@@ -120,17 +119,6 @@
     bind("hb", renderCourses); bind("dn", function () { var r = reads(); r[id] = 1; LS.set("qcm.read." + S.player.name.toLowerCase(), JSON.stringify(r)); renderCourses(); });
   }
 
-  /* ---------- audio ---------- */
-  function stopAudio() { if (S.audio) { try { S.audio.pause(); } catch (e) {} S.audio = null; } var b = document.getElementById("spk"); if (b) b.classList.remove("on"); }
-  function speak(q) {
-    var b = document.getElementById("spk"); if (S.audio) { stopAudio(); return; }
-    var text = q.q;
-    b.classList.add("on");
-    fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: S.player.name, text: text }) }).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (bl) {
-      if (!document.getElementById("spk")) return; var a = new Audio(URL.createObjectURL(bl)); S.audio = a; a.onended = stopAudio; a.play().catch(stopAudio);
-    }).catch(function () { b.classList.remove("on"); toast("Lecture audio indisponible"); });
-  }
-
   /* ---------- quiz ---------- */
   function seenFor(k) { var s = S.seen[k] || (S.seen[k] = {}); if (Object.keys(s).length > 400) S.seen[k] = s = {}; return s; }
   function startQuiz(o) {
@@ -144,22 +132,22 @@
   function tick() { var Q = S.Q; if (!Q) return clearInterval(S.timer); var left = Q.limit - Math.floor((Date.now() - Q.t0) / 1000), el = document.getElementById("tm"); if (el) el.textContent = Math.floor(Math.max(left, 0) / 60) + ":" + ("0" + (Math.max(left, 0) % 60)).slice(-2); if (left <= 0) { clearInterval(S.timer); finish(true); } }
   var TITLES = { level: "Questions", test: "Sujet test", media: "Photos et schémas", exam: "Examen test" };
   function renderQuestion() {
-    stopAudio();
+
     var Q = S.Q, q = Q.list[Q.i], pct = Math.round(Q.i / Q.total * 100); Q.locked = false; Q.sel = -1;
     var media = q.svg ? '<div class="fig">' + q.svg + "</div>" : q.img ? '<div class="fig"><img src="' + esc(q.img) + '" alt="Photo à identifier"></div>' + (q.credit ? '<div class="credit">' + esc(q.credit) + "</div>" : "") : "";
     var sub = Q.ch && Q.mode !== "exam" ? esc(CH[Q.ch - 1].title) : "";
     view('<div class="top"><button class="round white" id="qx" aria-label="Quitter">' + IC.close + "</button><h1>" + TITLES[Q.mode] + (sub ? "<small>" + sub + "</small>" : "") + '</h1><span class="round" style="visibility:hidden"></span></div><div class="body"><div class="pblock"><div class="plabel">Question ' + (Q.i + 1) + " / " + Q.total + (Q.mode === "exam" ? " · niveau " + q.ch : "") + '</div><div class="prow"><div class="pbar"><i style="width:' + pct + '%"></i></div>' + (Q.limit ? '<span class="timer" id="tm"></span>' : '<span class="ppct">' + pct + " %</span>") + "</div></div>" +
-      '<div class="card ptext"><div class="qline"><p class="qtext">' + esc(q.q) + "</p>" + (S.online ? '<button class="spk" id="spk" aria-label="Écouter la question">' + IC.spk + "</button>" : "") + "</div></div>" + media +
+      '<div class="card ptext"><div class="qline"><p class="qtext">' + esc(q.q) + "</p>" + "" + "</div></div>" + media +
       '<div class="atitle">Choisissez la bonne réponse</div><div class="opts">' + q.opts.map(function (o, k) { return '<button class="opt" data-k="' + k + '"><span class="b">' + "ABCD".charAt(k) + "</span><span>" + esc(o) + "</span></button>"; }).join("") + '</div><div id="fb"></div></div>' +
       '<div class="dock"><button class="cta" id="nx" disabled>' + IC.check + '<span id="nxl">Valider</span></button></div>');
     Array.prototype.forEach.call($app.querySelectorAll(".opt"), function (b) { b.onclick = function () { pick(+b.getAttribute("data-k")); }; });
-    bind("nx", next); var sp = document.getElementById("spk"); if (sp) sp.onclick = function () { speak(q); };
-    bind("qx", function () { if (confirm("Quitter la partie ?")) { stopAudio(); clearInterval(S.timer); S.Q = null; renderHome(); } });
+    bind("nx", next);
+    bind("qx", function () { if (confirm("Quitter la partie ?")) { clearInterval(S.timer); S.Q = null; renderHome(); } });
     if (Q.limit) tick();
   }
   function pick(k) { var Q = S.Q; if (Q.locked) return; Q.sel = k; Array.prototype.forEach.call($app.querySelectorAll(".opt"), function (b, i) { b.classList.toggle("sel", i === k); }); document.getElementById("nx").disabled = false; }
   function next() {
-    var Q = S.Q, q = Q.list[Q.i]; if (Q.sel < 0) return; stopAudio();
+    var Q = S.Q, q = Q.list[Q.i]; if (Q.sel < 0) return;
     if (!Q.locked) {
       Q.locked = true; var ok = Q.sel === q.ai; Q.ans.push({ q: q, sel: Q.sel, ok: ok }); if (ok) Q.correct++;
       if (!Q.deferred) {
@@ -191,7 +179,7 @@
     });
   }
   function finish(timeUp) {
-    var Q = S.Q; clearInterval(S.timer); stopAudio(); if (!Q) return; S.Q = null; var secs = Math.round((Date.now() - Q.t0) / 1000);
+    var Q = S.Q; clearInterval(S.timer); if (!Q) return; S.Q = null; var secs = Math.round((Date.now() - Q.t0) / 1000);
     if (Q.mode === "level") { var st = starsOf(Q.correct, Q.total); endPage(Q, bigStars(st) + (st ? "" : '<p class="muted">Il faut au moins 7 sur 10 pour valider.</p>'), saveProgress(Q.ch, Q.correct, Q.total), function () { startQuiz({ mode: "level", ch: Q.ch }); }, "Retour aux chapitres", renderChapters); }
     else if (Q.mode === "test") { if (Q.correct >= Q.total * PASS) setTest(Q.ch, Q.correct, Q.total); endPage(Q, "", saveTrain(Q.correct, Q.total), function () { startQuiz({ mode: "test", ch: Q.ch }); }, "Retour aux chapitres", renderChapters); }
     else if (Q.mode === "media") { endPage(Q, "", saveTrain(Q.correct, Q.total), function () { startQuiz({ mode: "media" }); }, "Retour à l'accueil", renderHome); }

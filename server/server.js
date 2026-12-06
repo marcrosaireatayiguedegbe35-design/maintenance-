@@ -76,29 +76,6 @@ app.post("/api/train", async (req, res) => {
   res.json(pub(r));
 });
 
-/* Lecture audio d'une question (ElevenLabs), mise en cache sur disque : une même question n'est facturée qu'une fois. */
-const crypto = require("crypto"), fs = require("fs");
-const CACHE = path.join(__dirname, "audio-cache"); fs.mkdirSync(CACHE, { recursive: true });
-const hits = new Map();
-app.post("/api/tts", async (req, res) => {
-  if (!need(res)) return;
-  const key = keyOf(req.body.name), text = String(req.body.text || "").replace(/\s+/g, " ").trim().slice(0, 900);
-  if (!text || !(await players.findOne({ key }))) return res.status(400).json({ error: "requête invalide" });
-  const pre = path.join(__dirname, "..", "audio", "pre", crypto.createHash("sha1").update(text).digest("hex") + ".mp3");
-  if (fs.existsSync(pre)) return res.type("audio/mpeg").sendFile(pre);
-  const f = path.join(CACHE, crypto.createHash("sha1").update(text + process.env.ELEVENLABS_VOICE + process.env.ELEVENLABS_MODEL).digest("hex") + ".mp3");
-  if (fs.existsSync(f)) return res.type("audio/mpeg").sendFile(f);
-  const now = Date.now(), arr = (hits.get(key) || []).filter((t) => now - t < 60000);
-  if (arr.length >= 15) return res.status(429).json({ error: "trop de lectures, patiente une minute" });
-  arr.push(now); hits.set(key, arr);
-  if (!process.env.ELEVENLABS_API_KEY) return res.status(503).json({ error: "audio non configuré" });
-  try {
-    const r = await fetch("https://api.elevenlabs.io/v1/text-to-speech/" + process.env.ELEVENLABS_VOICE + "?output_format=mp3_44100_128", { method: "POST", headers: { "xi-api-key": process.env.ELEVENLABS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ text, model_id: process.env.ELEVENLABS_MODEL || "eleven_v3" }) });
-    if (!r.ok) return res.status(502).json({ error: "audio indisponible" });
-    const buf = Buffer.from(await r.arrayBuffer()); fs.writeFileSync(f, buf); res.type("audio/mpeg").send(buf);
-  } catch (e) { res.status(502).json({ error: "audio indisponible" }); }
-});
-
 app.get("/api/leaderboard", async (req, res) => {
   if (!need(res)) return;
   const by = req.query.by === "eval" ? { bestEval: -1, xp: -1 } : { xp: -1, stars: -1 };

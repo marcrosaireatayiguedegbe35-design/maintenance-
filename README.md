@@ -4,13 +4,13 @@ Jeu de QCM par niveaux (un chapitre = un niveau), évaluation générale, classe
 
 ## Lancer en local
 ```bash
-cd server && cp .env.example .env   # puis renseigner MONGODB_URI (et ELEVENLABS_API_KEY pour l'audio)
+cd server && cp .env.example .env   # puis renseigner MONGODB_URI
 npm install && npm start            # http://localhost:3000
 ```
-Sans serveur, le jeu s'ouvre aussi (index.html) en mode hors ligne, sans classement ni audio.
+Sans serveur, le jeu s'ouvre aussi (index.html) en mode hors ligne, sans classement.
 
 ## Déploiement
-`render.yaml` décrit le service Render. Renseigner `MONGODB_URI` et `ELEVENLABS_API_KEY` dans le tableau de bord Render (jamais dans le dépôt).
+`render.yaml` décrit le service Render. Renseigner `MONGODB_URI` dans le tableau de bord Render (jamais dans le dépôt).
 
 ## Photos
 Photos issues de Wikimedia Commons (licences libres), crédits dans `js/photos.js` et affichés dans les cours.
