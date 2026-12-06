@@ -124,7 +124,7 @@
   function stopAudio() { if (S.audio) { try { S.audio.pause(); } catch (e) {} S.audio = null; } var b = document.getElementById("spk"); if (b) b.classList.remove("on"); }
   function speak(q) {
     var b = document.getElementById("spk"); if (S.audio) { stopAudio(); return; }
-    var text = q.q + " " + q.opts.map(function (o, i) { return "Réponse " + "ABCD".charAt(i) + " : " + o + "."; }).join(" ");
+    var text = q.q;
     b.classList.add("on");
     fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: S.player.name, text: text }) }).then(function (r) { if (!r.ok) throw new Error(); return r.blob(); }).then(function (bl) {
       if (!document.getElementById("spk")) return; var a = new Audio(URL.createObjectURL(bl)); S.audio = a; a.onended = stopAudio; a.play().catch(stopAudio);

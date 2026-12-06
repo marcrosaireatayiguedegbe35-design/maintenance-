@@ -84,6 +84,8 @@ app.post("/api/tts", async (req, res) => {
   if (!need(res)) return;
   const key = keyOf(req.body.name), text = String(req.body.text || "").replace(/\s+/g, " ").trim().slice(0, 900);
   if (!text || !(await players.findOne({ key }))) return res.status(400).json({ error: "requête invalide" });
+  const pre = path.join(__dirname, "..", "audio", "pre", crypto.createHash("sha1").update(text).digest("hex") + ".mp3");
+  if (fs.existsSync(pre)) return res.type("audio/mpeg").sendFile(pre);
   const f = path.join(CACHE, crypto.createHash("sha1").update(text + process.env.ELEVENLABS_VOICE + process.env.ELEVENLABS_MODEL).digest("hex") + ".mp3");
   if (fs.existsSync(f)) return res.type("audio/mpeg").sendFile(f);
   const now = Date.now(), arr = (hits.get(key) || []).filter((t) => now - t < 60000);
