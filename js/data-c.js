@@ -1,0 +1,133 @@
+/* Chapitres 7 à 9 */
+QCM.add(7, [
+  ["Qu'est-ce qu'un système d'exploitation ?", "Un ensemble de programmes qui gère les ressources matérielles, exécute les applications et fournit une interface", ["Un composant de la carte mère", "Un antivirus", "Une application de bureautique"], "Intermédiaire obligé entre logiciel applicatif et matériel."],
+  ["Laquelle n'est PAS l'une des cinq fonctions d'un système d'exploitation ?", "Fabriquer les composants électroniques", ["Gestion du processeur", "Gestion de la mémoire", "Gestion des fichiers"], "Cinq fonctions : processeur, mémoire, périphériques, fichiers, interface."],
+  ["Windows 11 exige…", "UEFI, Secure Boot, TPM 2.0, 4 Go de RAM et 64 Go de disque", ["BIOS hérité et 2 Go de RAM", "Un disque MBR de 32 Go", "Aucun prérequis"], "Prérequis."],
+  ["Quel processeur minimum pour Windows 11 ?", "1 GHz, 2 cœurs, 64 bits, figurant sur la liste Microsoft", ["500 MHz, 1 cœur, 32 bits", "3 GHz, 8 cœurs obligatoires", "Tout processeur ARM"], "Vérifier avec msinfo32."],
+  ["Quelle commande permet de vérifier la présence du TPM ?", "tpm.msc", ["devmgmt.msc", "eventvwr.msc", "cleanmgr"], "Activer PTT (Intel) ou fTPM (AMD) dans le SETUP si désactivé."],
+  ["Comment convertir un disque MBR en GPT ?", "Avec mbr2gpt", ["Avec sfc /scannow", "Avec ipconfig", "Avec powercfg"], "Désactiver aussi le CSM."],
+  ["Quand prend fin le support de Windows 10, d'après le cours ?", "En octobre 2025", ["En 2030", "En janvier 2020", "Il n'a pas de fin"], "Migration ou remplacement à planifier."],
+  ["Quel système aide à faire revivre un poste que Windows 11 refuse ?", "Linux Mint", ["Windows Server", "macOS", "Windows XP"], "Usage bureautique fluide."],
+  ["Quel système est indispensable en version « live » dans la trousse du technicien ?", "Ubuntu / Debian", ["Windows Server", "macOS", "ChromeOS"], "Version live pour trancher matériel / logiciel."],
+  ["Que faire en premier avant une installation de système ?", "Sauvegarder", ["Télécharger un cracker", "Formater", "Débrancher l'écran"], "Sauvegarder, inventorier, télécharger, créer la clé, régler le SETUP."],
+  ["Où télécharger l'image ISO de Windows ?", "Sur le site officiel de Microsoft, jamais une source tierce", ["Sur un site de téléchargement gratuit", "Sur un forum", "Sur un réseau peer-to-peer"], "Ne jamais installer une version préactivée."],
+  ["Quels outils créent la clé d'installation ?", "Media Creation Tool ou Rufus (clé de 8 Go minimum)", ["Excel ou Word", "HWMonitor", "CrystalDiskInfo"], "Rufus : schéma GPT et système cible UEFI."],
+  ["Combien de partitions Windows crée-t-il sur un disque vierge en UEFI/GPT ?", "Quatre : récupération, système EFI, réservée Microsoft, Windows (C:)", ["Une seule", "Deux", "Dix"], "Laisser Windows les créer lui-même."],
+  ["Quelle partition contient le chargeur d'amorçage et est formatée en FAT32 ?", "La partition système EFI (ESP)", ["La partition de récupération", "La partition réservée Microsoft (MSR)", "La partition C:"], "100 à 300 Mo."],
+  ["Quelle option choisir pendant l'installation ?", "« Personnalisé : installer uniquement Windows »", ["« Mise à niveau »", "« Réparer »", "« Restaurer »"], "Puis sélectionner l'espace non alloué."],
+  ["À quel moment retirer la clé USB ?", "Au premier redémarrage", ["Avant de commencer", "Jamais", "À la fin du TP"], "Le poste redémarre plusieurs fois."],
+  ["Combien de gestes de post-installation compte le cours ?", "Sept", ["Trois", "Dix", "Deux"], "Pilote de chipset, mises à jour, activation, protection, compte et sauvegarde, applications, image système."],
+  ["Pourquoi créer une image système d'un poste propre ?", "La réinstallation suivante prendra dix minutes au lieu de deux heures", ["Pour économiser de l'électricité", "Pour accélérer le BIOS", "Pour supprimer l'antivirus"], "Septième geste."],
+  ["Raccourci du Gestionnaire des tâches :", "Ctrl + Maj + Échap", ["Ctrl + Alt + F4", "Win + R", "Alt + Tab"], "Identifie un processus qui sature CPU, mémoire ou disque."],
+  ["Quelle commande ouvre le Gestionnaire de périphériques ?", "devmgmt.msc", ["eventvwr.msc", "perfmon /rel", "msconfig"], "Point d'exclamation jaune = périphérique en erreur."],
+  ["eventvwr.msc ouvre…", "l'Observateur d'événements", ["le Moniteur de fiabilité", "la Restauration du système", "le Diagnostic de mémoire"], "Arrêts inattendus : identifiant 41."],
+  ["rstrui permet de…", "revenir à un point de restauration sans toucher aux documents personnels", ["libérer de l'espace disque", "diagnostiquer la mémoire", "réparer le démarrage"], "Restauration du système."],
+  ["Comment accéder au mode sans échec ?", "Maj + Redémarrer, ou après 3 échecs d'amorçage", ["En appuyant sur Suppr", "En retirant la pile CMOS", "En débranchant l'écran"], "Strict minimum pour désinstaller un pilote ou logiciel fautif."],
+  ["Que vérifie et répare sfc /scannow ?", "Les fichiers système protégés, à partir du cache local", ["Le secteur d'amorçage", "L'adresse IP", "La batterie"], "Quand sfc ne peut pas réparer : lancer DISM puis relancer sfc."],
+  ["Que fait DISM /Online /Cleanup-Image /RestoreHealth ?", "Il répare l'image système de référence utilisée par sfc", ["Il vide le cache DNS", "Il teste la RAM", "Il formate le disque"], "Commande de réparation."],
+  ["Quelle commande vérifie le système de fichiers et marque les secteurs défectueux ?", "chkdsk C: /f /r", ["bootrec /fixmbr", "sfc /scannow", "ipconfig /all"], "Nécessite un redémarrage — jamais sur un disque qui claque."],
+  ["Quelle commande reconstruit le magasin de configuration de démarrage ?", "bootrec /rebuildbcd (depuis WinRE)", ["ipconfig /renew", "sfc /scannow", "chkdsk /r"], "Message « Boot device not found » ou « Operating system not found »."],
+  ["Quelle commande génère un rapport sur l'usure de la batterie ?", "powercfg /batteryreport", ["powercfg /off", "chkdsk /batt", "ipconfig /battery"], "Compare capacité d'origine et actuelle."]
+]);
+QCM.pairs(7, { t: "Outils Windows intégrés",
+  f: "Quelle commande ouvre : {k} ?", r: "Que permet la commande {v} ?",
+  p: [["le Gestionnaire de périphériques", "devmgmt.msc"], ["l'Observateur d'événements", "eventvwr.msc"], ["le Moniteur de fiabilité", "perfmon /rel"], ["la Configuration du système", "msconfig"],
+      ["le Diagnostic de mémoire", "mdsched.exe"], ["le Nettoyage de disque", "cleanmgr"], ["la Restauration du système", "rstrui"], ["les informations système (mode BIOS)", "msinfo32"]] });
+QCM.pairs(7, { t: "Commandes de réparation",
+  f: "Quelle commande {k} ?", r: "Que fait la commande « {v} » ?",
+  p: [["répare les fichiers système protégés", "sfc /scannow"], ["répare l'image système de référence", "DISM /Online /Cleanup-Image /RestoreHealth"], ["vérifie le système de fichiers et les secteurs", "chkdsk C: /f /r"],
+      ["reconstruit le secteur d'amorçage et le BCD", "bootrec /fixmbr /fixboot /rebuildbcd"], ["affiche la configuration réseau complète", "ipconfig /all"], ["libère puis redemande une adresse DHCP", "ipconfig /release puis /renew"],
+      ["vide le cache de résolution de noms", "ipconfig /flushdns"], ["génère un rapport d'usure de la batterie", "powercfg /batteryreport"]] });
+QCM.pairs(7, { t: "Prérequis Windows 11",
+  f: "Quel est le prérequis Windows 11 pour : {k} ?", r: "Quel élément exige : « {v} » ?",
+  p: [["la mémoire vive", "4 Go minimum (8 recommandés)"], ["le stockage", "64 Go minimum (128 recommandés)"], ["le microprogramme", "UEFI avec Secure Boot"], ["le TPM", "version 2.0"], ["la carte graphique", "DirectX 12 avec pilote WDDM 2.0"]] });
+QCM.pairs(7, { t: "Partitions créées par Windows",
+  f: "Quel est le rôle de la partition {k} ?", r: "Quelle partition a pour rôle : « {v} » ?",
+  p: [["de récupération (WinRE)", "environnement de réparation"], ["système EFI (ESP)", "chargeur d'amorçage, FAT32"], ["réservée Microsoft (MSR)", "gestion des volumes, 16 Mo"], ["Windows (C:)", "système, applications et données en NTFS"]] });
+
+/* ---------- CHAPITRE 8 ---------- */
+QCM.add(8, [
+  ["Quels sont les trois piliers de la sécurité ?", "Disponibilité, intégrité, confidentialité", ["Vitesse, puissance, prix", "Sauvegarde, RAID, onduleur", "Matériel, logiciel, réseau"], "Le matériel se remplace, les données ne se remplacent pas."],
+  ["La disponibilité signifie que…", "la donnée est accessible quand on en a besoin", ["la donnée n'a pas été altérée", "seuls les autorisés y accèdent", "la donnée est chiffrée"], "Menaces : panne, coupure, rançongiciel, incendie."],
+  ["Un secteur défectueux ou une erreur d'écriture menace principalement…", "l'intégrité", ["la disponibilité", "la confidentialité", "la traçabilité"], "Parades : SMART, journalisation, sommes de contrôle."],
+  ["Le vol d'un poste ou un disque revendu sans effacement menace…", "la confidentialité", ["la disponibilité", "l'intégrité", "la réactivité"], "Parades : chiffrement, droits d'accès, authentification forte."],
+  ["Que signifie la règle de sauvegarde 3-2-1 ?", "3 copies, sur 2 supports différents, dont 1 hors site", ["3 disques, 2 ordinateurs, 1 cloud", "3 sauvegardes par jour, 2 par semaine, 1 par mois", "3 mots de passe, 2 comptes, 1 code"], "Original + 2 sauvegardes indépendantes."],
+  ["Quelle règle complémentaire s'applique aux sauvegardes ?", "Une sauvegarde jamais testée n'est pas une sauvegarde", ["Une sauvegarde se teste une fois à l'achat", "Seul le cloud est fiable", "Il suffit de copier les fichiers"], "Restauration d'essai au moins deux fois par an."],
+  ["Le RAID protège contre…", "la panne d'un disque", ["l'effacement accidentel", "le rançongiciel", "l'incendie et le vol"], "Le RAID n'est PAS une sauvegarde."],
+  ["Quel niveau RAID n'offre aucune tolérance de panne ?", "RAID 0", ["RAID 1", "RAID 5", "RAID 6"], "Un disque perdu = tout perdu."],
+  ["Le RAID 1 consiste en…", "un miroir : chaque disque contient les mêmes données", ["des bandes avec parité", "des bandes sans redondance", "une double parité"], "Capacité utile 50 %."],
+  ["Combien de disques minimum pour un RAID 5 ?", "3", ["2", "4", "5"], "Bandes avec parité répartie : (n−1)/n."],
+  ["Quel RAID supporte la perte de deux disques ?", "RAID 6", ["RAID 5", "RAID 1", "RAID 0"], "Double parité : (n−2)/n, minimum 4 disques."],
+  ["RAID 10 combine…", "des miroirs agrégés en bandes", ["des bandes avec parité", "une double parité", "un disque seul"], "4 disques minimum, capacité 50 %."],
+  ["Pourquoi éviter une grappe avec des disques du même lot ?", "Pendant la reconstruction, un second disque du même âge peut lâcher", ["Ils consomment plus", "Ils sont incompatibles", "Ils chauffent moins"], "Reconstruction : moment critique."],
+  ["Pourquoi débrancher le disque externe de sauvegarde après usage ?", "Un disque connecté est chiffré par un rançongiciel avec le reste", ["Pour économiser l'électricité", "Pour le refroidir", "Pour libérer un port USB"], "Seule protection réelle : sauvegarde hors ligne."],
+  ["Que fait un onduleur (ASI) ?", "Il maintient l'alimentation le temps d'un arrêt propre et filtre les surtensions", ["Il refroidit le poste", "Il augmente le débit réseau", "Il chiffre le disque"], "Tester la batterie chaque année."],
+  ["En quelle unité s'exprime la puissance d'un onduleur ?", "En VA", ["En Go", "En Hz", "En Mo/s"], "Autonomie 10, 15 ou 30 minutes ; sorties secourues et non secourues."],
+  ["Un parasurtenseur protège contre…", "les surtensions du réseau et de la foudre, mais pas contre une coupure", ["les coupures de courant", "les virus", "les pannes de disque"], "Insuffisant seul."],
+  ["Quel outil chiffre le disque d'un portable sous Windows Pro ?", "BitLocker", ["Defender", "DISM", "Rufus"], "Ou VeraCrypt."],
+  ["Que faire immédiatement avec un disque qui claque ?", "Cesser d'écrire dessus, le débrancher et le lire en lecture seule ailleurs", ["Lancer chkdsk", "Réinstaller le système dessus", "Le mettre au congélateur"], "Créer d'abord une image secteur par secteur."],
+  ["Lequel de ces gestes détruit définitivement des données ?", "Ouvrir le disque hors salle blanche ou le frapper", ["Faire une image secteur par secteur", "Utiliser un adaptateur USB-SATA en lecture seule", "Arrêter d'écrire sur le support"], "Remèdes de forum à proscrire."],
+  ["Quelle information doit-on donner au client avant une récupération de données ?", "Qu'aucune récupération n'est garantie et que le coût d'un laboratoire dépasse souvent la valeur du matériel", ["Que la récupération est garantie à 100 %", "Qu'elle est gratuite", "Qu'elle prend cinq minutes"], "Devoir d'information : faire signer l'acceptation du risque."],
+  ["Avant de revendre ou jeter un disque, il faut…", "l'effacer complètement ou le détruire physiquement", ["supprimer simplement les fichiers", "vider la corbeille", "le formater rapidement"], "Effacement sécurisé."],
+  ["Quel compte utiliser au quotidien ?", "Un compte utilisateur standard, avec un compte administrateur distinct", ["Toujours l'administrateur", "Le compte invité", "Aucun compte"], "Droits d'accès."]
+]);
+QCM.pairs(8, { t: "Niveaux de RAID",
+  f: "Quel est le principe du {k} ?", r: "Quel niveau RAID correspond à : « {v} » ?",
+  p: [["RAID 0", "répartition en bandes, sans redondance"], ["RAID 1", "miroir"], ["RAID 5", "bandes avec parité répartie"], ["RAID 6", "bandes avec double parité"], ["RAID 10", "miroirs agrégés en bandes"]] });
+QCM.pairs(8, { t: "Piliers et menaces",
+  f: "Quelle parade correspond au pilier « {k} » ?", r: "Quel pilier protège-t-on par : « {v} » ?",
+  p: [["disponibilité", "sauvegarde, redondance RAID, onduleur, plan de reprise"], ["intégrité", "journalisation, sommes de contrôle, versions successives"], ["confidentialité", "chiffrement, droits d'accès, authentification forte"]] });
+QCM.pairs(8, { t: "Équipements de protection",
+  f: "Quel est le rôle de : {k} ?", r: "Quel équipement est décrit par : « {v} » ?",
+  p: [["l'onduleur", "maintient l'alimentation pour un arrêt propre et filtre les surtensions"], ["le parasurtenseur", "protège contre les surtensions du réseau et de la foudre"],
+      ["la grappe RAID", "assure la continuité de service en cas de panne d'un disque"], ["le NAS", "stockage réseau centralisé, souvent en RAID"],
+      ["la bande magnétique", "archivage longue durée, hors ligne par nature"], ["le coffre et l'antivol", "protection physique contre le vol des portables"]] });
+
+/* ---------- CHAPITRE 9 ---------- */
+QCM.add(9, [
+  ["Un logiciel malveillant (malware) est…", "un programme développé pour nuire à un système informatique, sans le consentement de l'utilisateur", ["un logiciel payant", "un pilote obsolète", "une mise à jour"], "Les malwares englobent virus, vers, chevaux de Troie…"],
+  ["Un virus informatique se propage en…", "s'insérant dans des programmes légitimes appelés « hôtes »", ["se propageant seul par le réseau", "se cachant dans un logiciel légitime pour ouvrir un accès", "chiffrant les fichiers"], "Le ver, lui, se propage seul par le réseau."],
+  ["Quel maliciel se propage seul par le réseau, sans intervention humaine ?", "Le ver (worm)", ["Le virus", "Le cheval de Troie", "Le publiciel"], "Signe : trafic réseau anormal, propagation rapide dans un parc."],
+  ["Un cheval de Troie…", "se dissimule dans un logiciel d'apparence légitime pour ouvrir un accès à l'attaquant", ["se réplique dans un fichier hôte", "chiffre les fichiers", "affiche des publicités"], "Programme téléchargé hors des sources officielles."],
+  ["Un rançongiciel…", "chiffre les fichiers et exige une rançon", ["observe l'activité et la transmet", "capture les touches", "enrôle le poste dans un réseau de zombies"], "Signe : extensions modifiées, note de rançon."],
+  ["Quel maliciel capture les touches saisies pour voler identifiants et mots de passe ?", "L'enregistreur de frappe (keylogger)", ["Le publiciel", "Le ver", "Le rootkit"], "Souvent invisible."],
+  ["Un rootkit…", "s'installe au niveau du noyau et masque sa présence", ["injecte de la publicité", "attaque uniquement les écrans", "supprime les virus"], "Antivirus neutralisé, incohérences entre outils."],
+  ["Un réseau de zombies (botnet) sert à…", "mener des attaques distribuées et envoyer du pourriel", ["accélérer le réseau", "sauvegarder les données", "mettre à jour le système"], "Activité réseau nocturne, poste ralenti sans raison."],
+  ["Quel est le premier vecteur d'infection, de très loin ?", "La pièce jointe et l'hameçonnage", ["La clé USB", "Le Wi-Fi", "L'imprimante"], "Faux avis de livraison, fausse facture, message imitant une banque."],
+  ["Un logiciel « craqué » ou un générateur de clé est un vecteur de type…", "téléchargement hors source officielle", ["support amovible", "faille non corrigée", "ingénierie sociale"], "Vecteur n°2."],
+  ["Quel vecteur est majeur dans les cybercafés et salles partagées ?", "Le support amovible (clé USB)", ["La pièce jointe", "Le logiciel espion", "La mise à jour"], "Exécution automatique, fichier déguisé en raccourci."],
+  ["Un faux support technique par téléphone relève de…", "l'ingénierie sociale", ["la faille non corrigée", "l'hameçonnage par pièce jointe", "le partage réseau"], "Prise en main à distance accordée à un inconnu."],
+  ["Lequel est un symptôme d'infection ?", "Un antivirus désactivé, des mises à jour bloquées, des dossiers devenus des raccourcis", ["Un poste rapide", "Un écran propre", "Une mise à jour réussie"], "Symptômes qui doivent alerter."],
+  ["Quelle est la première étape de l'éradication d'un poste infecté ?", "Isoler le poste (débrancher le câble réseau et couper le Wi-Fi)", ["Réinstaller Windows", "Supprimer les fichiers", "Mettre à jour l'antivirus"], "Un poste infecté connecté contamine le parc."],
+  ["Que sauvegarder avant nettoyage d'un poste infecté ?", "Uniquement les documents, jamais les exécutables", ["Tout le disque", "Les exécutables seulement", "Rien"], "Support ensuite analysé avant réutilisation."],
+  ["Pourquoi analyser hors du système (antivirus amorçable) ?", "Un rootkit se cache du système qu'il infecte", ["C'est plus joli", "Pour économiser du temps", "Pour désactiver le pare-feu"], "Étape 3."],
+  ["Quand la réinstallation complète après effacement est-elle la seule réponse fiable ?", "Si le poste héberge des données sensibles ou si un rootkit est suspecté", ["Dès le premier virus", "Jamais", "Seulement sur portable"], "Limite du nettoyage."],
+  ["Que faire dans la minute qui suit la découverte d'un rançongiciel ?", "Débrancher le réseau et couper le Wi-Fi, sans éteindre brutalement le poste", ["Payer la rançon", "Éteindre brutalement le poste", "Effacer le poste immédiatement"], "Débrancher aussi les disques externes."],
+  ["Faut-il payer la rançon ?", "Non : le paiement ne garantit ni la clé, ni la non-publication, et finance la filière", ["Oui, c'est le plus rapide", "Oui, si la somme est faible", "Oui, la clé est garantie"], "Conduite à tenir."],
+  ["Quelle est la seule protection réellement efficace contre le rançongiciel ?", "Une sauvegarde hors ligne, physiquement déconnectée", ["Un antivirus gratuit", "Un RAID 1", "Un parasurtenseur"], "Tout support branché est chiffré avec le reste."],
+  ["Un bug informatique est…", "un défaut de conception d'un programme à l'origine d'un dysfonctionnement", ["un virus", "une panne électrique", "un composant défectueux"], "Du mot anglais « insecte »."],
+  ["Quel accident est cité comme exemple de bug catastrophique ?", "L'explosion du vol 501 de la fusée Ariane 5", ["La panne de Tchernobyl", "La perte d'Apollo 13", "L'incendie de Notre-Dame"], "Exemple du cours."],
+  ["Quelle est la première mesure pour contrer les bugs ?", "Les tests de logiciels", ["Le chiffrement", "Le RAID", "Le débogage"], "Aussi : langages de haut niveau."],
+  ["Un patch est…", "un morceau de logiciel destiné à corriger un ou plusieurs bugs", ["un virus", "un pilote réseau", "un disque de secours"], "Le débogage diagnostique et corrige les bugs."],
+  ["Un défaut qui survient toujours dans la même application oriente vers…", "une cause logicielle", ["une panne matérielle", "un câble coupé", "la pile CMOS"], "Matériel : au hasard, quelle que soit l'activité."],
+  ["Quel est le test décisif entre défaut logiciel et panne matérielle ?", "Démarrer sur une clé USB « live »", ["Réinstaller le système", "Changer l'antivirus", "Débrancher le réseau"], "Si tout fonctionne en live : cause logicielle."]
+]);
+QCM.pairs(9, { t: "Typologie des maliciels",
+  f: "Quel est le mode d'action de : {k} ?", r: "Quel maliciel correspond à : « {v} » ?",
+  p: [["un virus", "s'attache à un fichier hôte et se réplique à son exécution"], ["un ver", "se propage seul par le réseau"], ["un cheval de Troie", "se dissimule dans un logiciel d'apparence légitime"],
+      ["un rançongiciel", "chiffre les fichiers et exige une rançon"], ["un logiciel espion", "observe l'activité et transmet les informations"], ["un publiciel", "injecte de la publicité et modifie le navigateur"],
+      ["un rootkit", "s'installe au niveau du noyau et masque sa présence"], ["un keylogger", "capture les touches saisies"]] });
+QCM.pairs(9, { t: "Vecteurs d'infection",
+  f: "Quel exemple illustre le vecteur : {k} ?", r: "Quel vecteur correspond à : « {v} » ?",
+  p: [["pièce jointe et hameçonnage", "faux avis de livraison, fausse facture"], ["téléchargement hors source officielle", "logiciel craqué, générateur de clé"], ["support amovible", "clé USB partagée avec exécution automatique"],
+      ["faille non corrigée", "navigateur obsolète, la simple visite d'une page suffit"], ["réseau et partage", "ver se propageant de poste à poste"], ["ingénierie sociale", "faux support technique par téléphone"]] });
+QCM.pairs(9, { t: "Éradication en sept étapes",
+  f: "Que fait-on à l'étape « {k} » ?", r: "Quelle étape correspond à : « {v} » ?",
+  p: [["isoler le poste", "débrancher le câble réseau et couper le Wi-Fi"], ["sauvegarder les documents", "copier uniquement les documents, jamais les exécutables"],
+      ["analyser hors du système", "antivirus amorçable ou disque sur un poste sain"], ["nettoyer", "analyse avec deux outils, suppression des démarrages suspects"],
+      ["réparer les dégâts", "sfc puis DISM, navigateur, fichier hosts, DNS, proxy"], ["vérifier", "deuxième analyse, trafic réseau au repos, Observateur d'événements"],
+      ["sécuriser et informer", "mises à jour, changement des mots de passe, explication à l'utilisateur"]] });
+QCM.pairs(9, { t: "Logiciel ou matériel ?", fixed: ["le logiciel", "le matériel", "les deux à égalité", "aucun des deux"],
+  f: "Cet indice oriente plutôt vers quelle cause : « {k} » ?", r: null,
+  p: [["Le défaut survient toujours dans la même application", "le logiciel"], ["Les mêmes symptômes se reproduisent sous un système live", "le matériel"],
+      ["Apparu juste après une mise à jour", "le logiciel"], ["Codes d'écran bleu différents à chaque fois", "le matériel"], ["Le problème disparaît après réinstallation", "le logiciel"], ["Claquement du disque et ventilateur bruyant", "le matériel"]] });

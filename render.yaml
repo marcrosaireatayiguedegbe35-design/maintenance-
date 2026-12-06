@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: maintenance-informatique
+    runtime: node
+    plan: free
+    buildCommand: cd server && npm install
+    startCommand: node server/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: qcm_maintenance
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE
+        value: YwEKgPNrswweXodAZi29
+      - key: ELEVENLABS_MODEL
+        value: eleven_v3
